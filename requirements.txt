@@ -1,0 +1,30 @@
+Django>=5.1,<6.0
+django-environ>=0.11,<1.0
+
+# === H5 处理 ===
+h5py
+numpy
+
+# === PostgreSQL ===
+psycopg2-binary
+SQLAlchemy
+
+# === GIS / 空间 ===
+geopandas
+shapely
+pyproj
+
+# === OSM 下载 + 路网 ===
+osmnx
+requests 
+tqdm
+geopandas 
+dotenv
+quackosm
+geoalchemy2
+
+# === 工具 ===
+pandas
+tqdm
+python-dotenv
+

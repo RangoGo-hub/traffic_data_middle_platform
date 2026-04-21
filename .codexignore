@@ -1,0 +1,14 @@
+W1_交通数据中台.pdf
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+db.sqlite3
+staticfiles/
+*.zip
+*.h5
+*.osm.pbf
+deepgtt-h5/
+data/osm/*.json
+

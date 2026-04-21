@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ project_name }}</title>
+    <link rel="stylesheet" href="{% static 'core/css/index.css' %}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <nav class="topbar">
+                <div>
+                    <p class="eyebrow">Traffic Data Middle Platform</p>
+                    <h1>{{ project_name }}</h1>
+                </div>
+                <div class="topbar-actions">
+                    <a href="/admin/" class="ghost-link">管理后台</a>
+                    <a href="/health/" class="ghost-link">健康检查</a>
+                </div>
+            </nav>
+
+            <section class="hero-grid">
+                <div class="hero-copy">
+                    <span class="badge">Django Prototype</span>
+                    <h2>从数据接入到数据服务的交通数据中台原型</h2>
+                    <p>
+                        当前原型基于 Django 单仓多子应用结构构建，
+                        已打通主页展示、模块入口、健康检查和四个业务域的概览接口。
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#domains" class="primary-link">查看业务模块</a>
+                        <a href="#architecture" class="secondary-link">查看架构</a>
+                    </div>
+                </div>
+
+                <div class="metrics-panel">
+                    {% for metric in hero_metrics %}
+                    <article class="metric-card">
+                        <p class="metric-label">{{ metric.label }}</p>
+                        <p class="metric-value">{{ metric.value }}</p>
+                        <p class="metric-note">{{ metric.note }}</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+        </header>
+
+        <main>
+            <section class="section" id="domains">
+                <div class="section-heading">
+                    <p class="eyebrow">Business Domains</p>
+                    <h3>四大核心能力域</h3>
+                </div>
+                <div class="domain-grid">
+                    {% for module in modules %}
+                    <article class="domain-card" data-domain="{{ module.code }}">
+                        <div class="card-topline">
+                            <span class="domain-code">{{ module.code }}</span>
+                            <span class="status-pill">{{ module.status }}</span>
+                        </div>
+                        <h4>{{ module.name }}</h4>
+                        <p class="card-tagline">{{ module.tagline }}</p>
+                        <ul class="chip-list">
+                            {% for item in module.responsibility %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                        <div class="feature-block">
+                            {% for feature in module.features %}
+                            <span>{{ feature }}</span>
+                            {% endfor %}
+                        </div>
+                        <a href="{{ module.api }}" class="inline-link">访问模块接口</a>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="section architecture" id="architecture">
+                <div class="section-heading">
+                    <p class="eyebrow">Architecture</p>
+                    <h3>原型架构流转</h3>
+                </div>
+                <div class="timeline">
+                    {% for item in timeline %}
+                    <article class="timeline-item">
+                        <div class="timeline-step">{{ forloop.counter }}</div>
+                        <div>
+                            <h4>{{ item.phase }}</h4>
+                            <p>{{ item.summary }}</p>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{% static 'core/js/index.js' %}"></script>
+</body>
+</html>

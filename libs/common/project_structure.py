@@ -1,0 +1,58 @@
+PROJECT_MODULES = [
+    {
+        "code": "aggregation",
+        "name": "汇聚整合",
+        "tagline": "围绕多源交通数据接入建立统一采集入口。",
+        "responsibility": ["数据下载", "格式转换", "数据获取与存储"],
+        "features": [
+            "外部数据源接入",
+            "文件下载调度",
+            "原始数据落库",
+            "格式标准化转换",
+        ],
+        "status": "prototype",
+        "api": "/api/aggregation/",
+    },
+    {
+        "code": "processing",
+        "name": "提纯加工",
+        "tagline": "构建从 ODS 到 ADS 的数据加工链路。",
+        "responsibility": ["预处理", "离线计算/实时分析", "ODS/DW/TDM/ADS"],
+        "features": [
+            "预处理作业编排",
+            "离线计算管道",
+            "实时分析引擎预留",
+            "数仓分层治理",
+        ],
+        "status": "prototype",
+        "api": "/api/processing/",
+    },
+    {
+        "code": "service_center",
+        "name": "服务可视化",
+        "tagline": "把数据资产沉淀为可查询、可消费、可展示的服务。",
+        "responsibility": ["资产门户", "查询/分析/推荐服务", "报表与大屏"],
+        "features": [
+            "资产门户首页",
+            "查询服务接口",
+            "分析服务入口",
+            "大屏与报表承载",
+        ],
+        "status": "prototype",
+        "api": "/api/service/",
+    },
+    {
+        "code": "operations",
+        "name": "价值变现",
+        "tagline": "沉淀使用价值、运营指标与增长洞察。",
+        "responsibility": ["可用性运营", "价值挖掘", "模式创新"],
+        "features": [
+            "价值运营看板",
+            "使用效果追踪",
+            "价值评分体系",
+            "创新模式试验场",
+        ],
+        "status": "prototype",
+        "api": "/api/operations/",
+    },
+]
