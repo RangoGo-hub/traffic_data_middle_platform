@@ -477,7 +477,7 @@ def import_folder_to_pg(folder):
 # ----------------------------
 
 if __name__ == "__main__":
-    folder = "./deepgtt-h5"
+    folder = "./deepgtt-h5"  # 你存放 H5 文件的目录
     start = time.perf_counter()
 
     import_folder_to_pg(folder)
